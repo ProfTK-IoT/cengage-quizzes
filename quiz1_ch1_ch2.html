@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHEM 111 – Quiz 1: Chapters 1 &amp; 2</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f1117;--card:#1a1d27;--border:#2a2d3a;--accent:#fd79a8;--accent2:#fdcb6e;--correct:#00b894;--wrong:#d63031;--text:#e2e2e2;--muted:#8a8d9b;--input-bg:#23263a}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:1rem}
+.container{max-width:800px;margin:0 auto}
+header{text-align:center;padding:2rem 0 1rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+header h1{font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:.25rem}
+header p{color:var(--muted);font-size:.95rem}
+.progress-bar{width:100%;height:6px;background:var(--input-bg);border-radius:3px;margin:1.5rem 0;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .4s ease}
+.question-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.25rem;transition:border-color .3s}
+.question-card.correct-card{border-color:var(--correct)}
+.question-card.wrong-card{border-color:var(--wrong)}
+.q-number{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+.q-text{font-size:1.05rem;line-height:1.55;margin-bottom:1rem;color:#fff}
+.options{display:flex;flex-direction:column;gap:.5rem}
+.option{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;background:var(--input-bg)}
+.option:hover{border-color:var(--accent);background:#3a2035}
+.option.selected{border-color:var(--accent);background:#452540}
+.option.correct-opt{border-color:var(--correct);background:#0a3d2e}
+.option.wrong-opt{border-color:var(--wrong);background:#3d1a1a}
+.radio{width:18px;height:18px;border:2px solid var(--muted);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.option.selected .radio{border-color:var(--accent);background:var(--accent)}
+.option.selected .radio::after{content:'';width:6px;height:6px;background:#fff;border-radius:50%}
+.option.correct-opt .radio{border-color:var(--correct);background:var(--correct)}
+.option.wrong-opt .radio{border-color:var(--wrong);background:var(--wrong)}
+.option-text{font-size:.95rem;line-height:1.4}
+.explanation{margin-top:.75rem;padding:.75rem 1rem;background:#1e2230;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:.9rem;line-height:1.5;color:var(--muted);display:none}
+.explanation.show{display:block}
+.actions{text-align:center;padding:2rem 0}
+.btn{font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;padding:.85rem 2.5rem;border:none;border-radius:8px;cursor:pointer;transition:all .2s}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#111}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.results{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:center;display:none}
+.results h2{font-size:1.8rem;margin-bottom:.5rem}
+.score-display{font-size:3.5rem;font-weight:700;margin:1rem 0}
+.score-display.pass{color:var(--correct)}
+.score-display.fail{color:var(--wrong)}
+.results p{color:var(--muted);margin-bottom:1.5rem}
+.student-form{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:2rem}
+.student-form label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.35rem;font-weight:500}
+.student-form input{width:100%;padding:.7rem 1rem;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.95rem;margin-bottom:1rem}
+.student-form input:focus{outline:none;border-color:var(--accent)}
+.copy-box{background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:1rem;margin:1rem 0;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent2);word-break:break-all;text-align:left;line-height:1.6;white-space:pre-wrap}
+.copy-btn{font-family:'DM Sans',sans-serif;font-size:.85rem;padding:.5rem 1.5rem;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:6px;cursor:pointer;margin-top:.5rem;transition:all .2s}
+.copy-btn:hover{background:var(--accent);color:#111}
+.timer{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--muted);text-align:center;margin-bottom:1rem}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>CHEM 111 — Quiz 1</h1>
+<p>Chapters 1 &amp; 2 · Matter, Energy &amp; Measurements · Atoms &amp; The Periodic Table</p>
+</header>
+<div class="student-form" id="studentForm">
+<label for="studentName">Full Name</label>
+<input type="text" id="studentName" placeholder="Enter your full name" autocomplete="name">
+<label for="studentId">Student ID</label>
+<input type="text" id="studentId" placeholder="Enter your student ID">
+<button class="btn btn-primary" onclick="startQuiz()" style="width:100%">Start Quiz</button>
+</div>
+<div id="quizArea" style="display:none">
+<div class="timer" id="timer">Time: 00:00</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div id="questionsContainer"></div>
+<div class="actions"><button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()">Submit Quiz</button></div>
+</div>
+<div class="results" id="results">
+<h2>Quiz Complete!</h2>
+<div class="score-display" id="scoreDisplay"></div>
+<p id="scoreText"></p>
+<div class="copy-box" id="copyBox"></div>
+<button class="copy-btn" onclick="copyResults()">Copy Results to Send to Instructor</button>
+<p id="copyMsg" style="color:var(--correct);margin-top:.5rem;font-size:.85rem"></p>
+</div>
+</div>
+<script>
+const quizData = [
+  {q:"Which of the following is an example of a chemical change?",options:["Ice melting into liquid water","Shredding paper into small pieces","Burning wood to form ash","Dissolving sugar in water"],answer:2,explanation:"Burning wood is a chemical change because new substances (ash, CO₂, H₂O) are formed. The other examples are physical changes where the identity of the substance does not change."},
+  {q:"In the scientific method, a theory is best described as:",options:["A random guess with no supporting evidence","A statement based on a single observation","A hypothesis that has been verified and supported by extensive experimentation","A law that can never be changed"],answer:2,explanation:"A theory is a hypothesis that has been confirmed by much experimentation. Unlike a law, a theory explains 'why' something happens, but it can still be altered if new conflicting evidence is found."},
+  {q:"How many significant figures are in the number 0.000750?",options:["2","3","4","6"],answer:1,explanation:"Leading zeros are not significant. The digits 7, 5, and the trailing zero after the 5 (past the decimal point) are all significant — giving 3 significant figures."},
+  {q:"When multiplying 3.6 × 4.27, the answer should be reported with how many significant figures?",options:["2","3","4","5"],answer:0,explanation:"In multiplication, the answer has the same number of significant figures as the factor with the fewest sig figs. 3.6 has 2 sig figs, 4.27 has 3, so the answer gets 2 sig figs."},
+  {q:"When adding 5.663 + 5.66 + 4.4, the answer should be reported to:",options:["One decimal place","Two decimal places","Three decimal places","Four decimal places"],answer:0,explanation:"In addition, the answer is rounded to the same number of decimal places as the number with the fewest decimal places. 4.4 has only one decimal place, so the answer is reported to one decimal place."},
+  {q:"The number 0.00002 expressed in scientific notation is:",options:["2 × 10⁵","2 × 10⁻⁵","0.2 × 10⁻⁴","20 × 10⁻⁶"],answer:1,explanation:"Move the decimal 5 places to the right to get 2, so the exponent is −5: 2 × 10⁻⁵."},
+  {q:"Which metric prefix represents 10⁻³ (one-thousandth)?",options:["micro (μ)","milli (m)","centi (c)","nano (n)"],answer:1,explanation:"Milli (m) = 10⁻³ = 0.001 (one-thousandth). Micro = 10⁻⁶, centi = 10⁻², nano = 10⁻⁹."},
+  {q:"Convert 64.0°C to °F using the formula °F = (9/5)°C + 32:",options:["115.2°F","147.2°F","96.0°F","179.2°F"],answer:1,explanation:"°F = (9/5)(64.0) + 32 = 115.2 + 32 = 147.2°F."},
+  {q:"The Kelvin temperature scale is related to Celsius by:",options:["K = °C − 273","K = °C + 273","K = °C × 273","K = °C / 273"],answer:1,explanation:"K = °C + 273. Zero Kelvin (absolute zero) is the lowest possible temperature, corresponding to −273°C."},
+  {q:"An unknown substance has a mass of 56.8 g and a volume of 23.4 mL. Its density is approximately:",options:["1.33 g/mL","2.43 g/mL","0.412 g/mL","1327 g/mL"],answer:1,explanation:"Density = mass/volume = 56.8 g / 23.4 mL = 2.43 g/mL."},
+  {q:"How many calories are required to heat 500.0 g of water from 20.0°C to 50.0°C? (SH of water = 1.00 cal/g·°C)",options:["10,000 cal","15,000 cal","25,000 cal","50,000 cal"],answer:1,explanation:"q = SH × m × ΔT = 1.00 × 500.0 × (50.0 − 20.0) = 1.00 × 500.0 × 30.0 = 15,000 cal."},
+  {q:"Which of the following is a physical property?",options:["Flammability","Ability to rust","Density","Reactivity with acid"],answer:2,explanation:"Density is a physical property — it can be measured without changing the substance's chemical identity. Flammability, rusting, and reactivity with acid are chemical properties."},
+  {q:"A compound is best described as:",options:["A combination of two or more substances in any ratio","A pure substance made up of two or more elements in a fixed ratio by mass","An element that cannot be broken down further","A heterogeneous mixture"],answer:1,explanation:"A compound is a pure substance composed of two or more elements chemically combined in a fixed (definite) ratio by mass."},
+  {q:"Which of the following is a heterogeneous mixture?",options:["Air","Saltwater","Noodle soup","Lemonade"],answer:2,explanation:"Noodle soup has visibly different components (noodles, broth, vegetables) that are not uniformly distributed — making it heterogeneous. Air, saltwater, and lemonade are homogeneous."},
+  {q:"According to the Law of Conservation of Mass:",options:["Energy can be created from nothing","Matter can be created but not destroyed","Matter can be neither created nor destroyed in a chemical reaction","Atoms can be split in ordinary chemical reactions"],answer:2,explanation:"The Law of Conservation of Mass states that matter is neither created nor destroyed in a chemical reaction — atoms are simply rearranged."},
+  {q:"Which set of elements are diatomic molecules in their natural state?",options:["He, Ne, Ar, Kr","H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂","Na, K, Li, Rb","C, Si, Ge, Sn"],answer:1,explanation:"There are seven diatomic elements: H₂, N₂, O₂, F₂, Cl₂, Br₂, and I₂. These naturally exist as pairs of atoms bonded together."},
+  {q:"The atomic number of an element is equal to:",options:["The number of neutrons in the nucleus","The sum of protons and neutrons","The number of protons in the nucleus","The number of electrons in the outermost shell"],answer:2,explanation:"The atomic number equals the number of protons in an atom's nucleus and uniquely identifies each element."},
+  {q:"Isotopes of the same element have the same number of _____ but different numbers of _____.",options:["Neutrons; protons","Protons; neutrons","Electrons; protons","Neutrons; electrons"],answer:1,explanation:"Isotopes have the same number of protons (same element) but differ in the number of neutrons, which changes their mass number."},
+  {q:"Chlorine has two isotopes: Cl-35 (75.77%) and Cl-37 (24.23%). The atomic weight of chlorine is closest to:",options:["36.0 amu","35.5 amu","37.0 amu","35.0 amu"],answer:1,explanation:"Atomic weight = (0.7577 × 35) + (0.2423 × 37) = 26.52 + 8.97 = 35.5 amu. The weighted average is closer to 35 because Cl-35 is more abundant."},
+  {q:"What is the ground-state electron configuration of aluminum (atomic number 13)?",options:["1s² 2s² 2p⁶ 3s² 3p¹","1s² 2s² 2p⁶ 3s¹","1s² 2s² 2p⁶ 3s² 3p³","1s² 2s² 2p⁶ 3p³"],answer:0,explanation:"Al has 13 electrons. Filling in order: 1s²(2) 2s²(4) 2p⁶(10) 3s²(12) 3p¹(13). The configuration is 1s² 2s² 2p⁶ 3s² 3p¹."},
+  {q:"Elements in the same group (vertical column) of the Periodic Table share:",options:["The same number of neutrons","The same atomic mass","The same valence electron configuration","The same total number of electrons"],answer:2,explanation:"Elements in the same group have the same number and arrangement of valence (outermost) electrons, which gives them similar chemical properties."},
+  {q:"Ionization energy generally increases:",options:["Going down a group and left across a period","Going up a group and right across a period","Going down a group and right across a period","It does not follow any trend"],answer:1,explanation:"Ionization energy increases going up a group (valence electrons are closer to the nucleus) and left to right across a period (increasing nuclear charge pulls electrons tighter)."},
+  {q:"How many valence electrons does sulfur (Group 6A) have?",options:["2","4","6","8"],answer:2,explanation:"Sulfur is in Group 6A, so it has 6 valence electrons. The group number for main-group elements equals the number of valence electrons."},
+  {q:"Which of the following elements is classified as a metalloid?",options:["Iron (Fe)","Silicon (Si)","Chlorine (Cl)","Sodium (Na)"],answer:1,explanation:"Silicon is one of the six metalloids (B, Si, Ge, As, Sb, Te). Metalloids have properties intermediate between metals and nonmetals and are often semiconductors."}
+];
+
+let startTime,timerInterval,studentName,studentId;
+function startQuiz(){studentName=document.getElementById('studentName').value.trim();studentId=document.getElementById('studentId').value.trim();if(!studentName||!studentId){alert('Please enter your name and student ID.');return}document.getElementById('studentForm').style.display='none';document.getElementById('quizArea').style.display='block';startTime=Date.now();timerInterval=setInterval(updateTimer,1000);renderQuestions()}
+function updateTimer(){const s=Math.floor((Date.now()-startTime)/1000);const m=Math.floor(s/60);document.getElementById('timer').textContent=`Time: ${String(m).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+function renderQuestions(){const c=document.getElementById('questionsContainer');quizData.forEach((q,i)=>{let html=`<div class="question-card" id="qcard${i}"><div class="q-number">Question ${i+1} of ${quizData.length}</div><div class="q-text">${q.q}</div><div class="options">`;q.options.forEach((o,j)=>{html+=`<div class="option" id="opt${i}_${j}" onclick="selectOption(${i},${j})"><div class="radio"></div><div class="option-text">${o}</div></div>`});html+=`</div><div class="explanation" id="expl${i}">${q.explanation}</div></div>`;c.innerHTML+=html});updateProgress()}
+function selectOption(qi,oi){if(document.getElementById('submitBtn').disabled)return;quizData[qi].options.forEach((_,j)=>{document.getElementById(`opt${qi}_${j}`).classList.remove('selected')});document.getElementById(`opt${qi}_${oi}`).classList.add('selected');quizData[qi].selected=oi;updateProgress()}
+function updateProgress(){const a=quizData.filter(q=>q.selected!==undefined).length;document.getElementById('progressFill').style.width=`${(a/quizData.length)*100}%`}
+function submitQuiz(){const u=quizData.filter(q=>q.selected===undefined).length;if(u>0&&!confirm(`You have ${u} unanswered question(s). Submit anyway?`))return;clearInterval(timerInterval);const elapsed=Math.floor((Date.now()-startTime)/1000);document.getElementById('submitBtn').disabled=true;let score=0;quizData.forEach((q,i)=>{const card=document.getElementById(`qcard${i}`);if(q.selected===q.answer){score++;card.classList.add('correct-card');document.getElementById(`opt${i}_${q.selected}`).classList.add('correct-opt')}else{card.classList.add('wrong-card');if(q.selected!==undefined)document.getElementById(`opt${i}_${q.selected}`).classList.add('wrong-opt');document.getElementById(`opt${i}_${q.answer}`).classList.add('correct-opt')}document.getElementById(`expl${i}`).classList.add('show')});const pct=Math.round((score/quizData.length)*100);const sd=document.getElementById('scoreDisplay');sd.textContent=`${score}/${quizData.length} (${pct}%)`;sd.className=`score-display ${pct>=70?'pass':'fail'}`;document.getElementById('scoreText').textContent=pct>=70?'Great work! Keep it up.':'Review the explanations below and study the material again.';const mins=Math.floor(elapsed/60),secs=elapsed%60,now=new Date().toLocaleString();document.getElementById('copyBox').textContent=`CHEM 111 Quiz 1 Results\nStudent: ${studentName}\nID: ${studentId}\nScore: ${score}/${quizData.length} (${pct}%)\nTime: ${mins}m ${secs}s\nSubmitted: ${now}`;document.getElementById('results').style.display='block';window.scrollTo({top:document.getElementById('results').offsetTop-20,behavior:'smooth'})}
+function copyResults(){const t=document.getElementById('copyBox').textContent;navigator.clipboard.writeText(t).then(()=>{document.getElementById('copyMsg').textContent='✓ Copied to clipboard!'}).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);document.getElementById('copyMsg').textContent='✓ Copied to clipboard!'})}
+</script>
+</body>
+</html>

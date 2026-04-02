@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHEM 111 – Quiz 5: Organic Chemistry</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f1117;--card:#1a1d27;--border:#2a2d3a;--accent:#0984e3;--accent2:#74b9ff;--correct:#00b894;--wrong:#d63031;--text:#e2e2e2;--muted:#8a8d9b;--input-bg:#23263a}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:1rem}
+.container{max-width:800px;margin:0 auto}
+header{text-align:center;padding:2rem 0 1rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+header h1{font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:.25rem}
+header p{color:var(--muted);font-size:.95rem}
+.progress-bar{width:100%;height:6px;background:var(--input-bg);border-radius:3px;margin:1.5rem 0;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .4s ease}
+.question-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.25rem;transition:border-color .3s}
+.question-card.correct-card{border-color:var(--correct)}
+.question-card.wrong-card{border-color:var(--wrong)}
+.q-number{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+.q-text{font-size:1.05rem;line-height:1.55;margin-bottom:1rem;color:#fff}
+.options{display:flex;flex-direction:column;gap:.5rem}
+.option{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;background:var(--input-bg)}
+.option:hover{border-color:var(--accent);background:#1a2d4e}
+.option.selected{border-color:var(--accent);background:#1a3560}
+.option.correct-opt{border-color:var(--correct);background:#0a3d2e}
+.option.wrong-opt{border-color:var(--wrong);background:#3d1a1a}
+.radio{width:18px;height:18px;border:2px solid var(--muted);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.option.selected .radio{border-color:var(--accent);background:var(--accent)}
+.option.selected .radio::after{content:'';width:6px;height:6px;background:#fff;border-radius:50%}
+.option.correct-opt .radio{border-color:var(--correct);background:var(--correct)}
+.option.wrong-opt .radio{border-color:var(--wrong);background:var(--wrong)}
+.option-text{font-size:.95rem;line-height:1.4}
+.explanation{margin-top:.75rem;padding:.75rem 1rem;background:#1e2230;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:.9rem;line-height:1.5;color:var(--muted);display:none}
+.explanation.show{display:block}
+.actions{text-align:center;padding:2rem 0}
+.btn{font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;padding:.85rem 2.5rem;border:none;border-radius:8px;cursor:pointer;transition:all .2s}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.results{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:center;display:none}
+.results h2{font-size:1.8rem;margin-bottom:.5rem}
+.score-display{font-size:3.5rem;font-weight:700;margin:1rem 0}
+.score-display.pass{color:var(--correct)}
+.score-display.fail{color:var(--wrong)}
+.results p{color:var(--muted);margin-bottom:1.5rem}
+.student-form{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:2rem}
+.student-form label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.35rem;font-weight:500}
+.student-form input{width:100%;padding:.7rem 1rem;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.95rem;margin-bottom:1rem}
+.student-form input:focus{outline:none;border-color:var(--accent)}
+.copy-box{background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:1rem;margin:1rem 0;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent2);word-break:break-all;text-align:left;line-height:1.6;white-space:pre-wrap}
+.copy-btn{font-family:'DM Sans',sans-serif;font-size:.85rem;padding:.5rem 1.5rem;border:1px solid var(--accent);background:transparent;color:var(--accent2);border-radius:6px;cursor:pointer;margin-top:.5rem;transition:all .2s}
+.copy-btn:hover{background:var(--accent);color:#fff}
+.timer{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--muted);text-align:center;margin-bottom:1rem}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>CHEM 111 — Quiz 5</h1>
+<p>Organic Chemistry · Alkanes, Alkenes, Alkynes, Aromatics &amp; Functional Groups</p>
+</header>
+<div class="student-form" id="studentForm">
+<label for="studentName">Full Name</label>
+<input type="text" id="studentName" placeholder="Enter your full name" autocomplete="name">
+<label for="studentId">Student ID</label>
+<input type="text" id="studentId" placeholder="Enter your student ID">
+<button class="btn btn-primary" onclick="startQuiz()" style="width:100%">Start Quiz</button>
+</div>
+<div id="quizArea" style="display:none">
+<div class="timer" id="timer">Time: 00:00</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div id="questionsContainer"></div>
+<div class="actions"><button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()">Submit Quiz</button></div>
+</div>
+<div class="results" id="results">
+<h2>Quiz Complete!</h2>
+<div class="score-display" id="scoreDisplay"></div>
+<p id="scoreText"></p>
+<div class="copy-box" id="copyBox"></div>
+<button class="copy-btn" onclick="copyResults()">Copy Results to Send to Instructor</button>
+<p id="copyMsg" style="color:var(--correct);margin-top:.5rem;font-size:.85rem"></p>
+</div>
+</div>
+<script>
+const quizData = [
+  {q:"The general molecular formula for an alkane with n carbons is:", options:["CₙH₂ₙ","CₙH₂ₙ₊₂","CₙH₂ₙ₋₂","CₙHₙ"], answer:1, explanation:"Alkanes follow the formula CₙH₂ₙ₊₂. For example, methane (n=1) is CH₄, ethane (n=2) is C₂H₆."},
+  {q:"Constitutional isomers are compounds that have:", options:["The same structural formula but different molecular formulas","The same molecular formula but different structural formulas","The same molecular formula and the same structural formula","Different molecular formulas and different structural formulas"], answer:1, explanation:"Constitutional isomers share the same molecular formula but differ in the connectivity of their atoms (different structural formulas)."},
+  {q:"What is the IUPAC name for CH₃CH(CH₃)CH₂CH₃?", options:["2-methylpropane","2-methylbutane","3-methylbutane","Isopentane"], answer:1, explanation:"The longest chain has 4 carbons (butane). A methyl group is on carbon 2. Name: 2-methylbutane."},
+  {q:"In IUPAC nomenclature, when two different substituents are at equivalent positions, you give the lower number to:", options:["The larger substituent","The substituent that comes first alphabetically","The substituent with more carbons","Either one — it doesn't matter"], answer:1, explanation:"When there are different substituents at equivalent positions, the one that comes first alphabetically receives the lower number."},
+  {q:"Cis-trans isomerism in cycloalkanes requires:", options:["At least one double bond in the ring","Two different substituents on two different ring carbons","Only one substituent on the ring","A ring with more than 8 carbon atoms"], answer:1, explanation:"Cis-trans isomerism occurs when a cycloalkane has two substituents that can be on the same side (cis) or opposite sides (trans) of the ring."},
+  {q:"Which physical property is most characteristic of alkanes?", options:["High polarity and high boiling points","Nonpolar with only London dispersion forces between molecules","Excellent solubility in water","High density compared to water"], answer:1, explanation:"Alkanes are nonpolar (C–H bonds have very small electronegativity difference), so only weak London dispersion forces exist between their molecules."},
+  {q:"The halogenation of methane (CH₄ + Cl₂ → CH₃Cl + HCl) is an example of a:", options:["Addition reaction","Elimination reaction","Substitution reaction","Condensation reaction"], answer:2, explanation:"A hydrogen on methane is substituted (replaced) by a chlorine atom, making this a substitution reaction."},
+  {q:"What distinguishes an alkene from an alkane?", options:["Alkenes contain only single bonds","Alkenes contain one or more carbon–carbon double bonds","Alkenes have the formula CₙH₂ₙ₊₂","Alkenes are aromatic compounds"], answer:1, explanation:"Alkenes contain at least one C=C double bond, while alkanes have only C–C single bonds."},
+  {q:"Cis-trans isomerism in alkenes is possible because:", options:["There is free rotation about the C=C double bond","Rotation about the C=C double bond is restricted","Alkenes are always nonpolar","The C=C bond is ionic"], answer:1, explanation:"The π bond in a double bond prevents rotation, so groups on each carbon of the C=C are locked in position, creating cis and trans arrangements."},
+  {q:"According to Markovnikov's rule, when HBr adds to propene (CH₃CH=CH₂), the major product is:", options:["1-bromopropane (CH₃CH₂CH₂Br)","2-bromopropane (CH₃CHBrCH₃)","1,2-dibromopropane","3-bromopropene"], answer:1, explanation:"Markovnikov's rule: H adds to the less substituted carbon of the C=C, and Br to the more substituted carbon. This gives 2-bromopropane."},
+  {q:"The addition of H₂O to an alkene in the presence of H₂SO₄ is called:", options:["Hydrogenation","Halogenation","Hydration","Dehydration"], answer:2, explanation:"Hydration is the addition of water (H₂O) across a double bond, producing an alcohol. It follows Markovnikov's rule."},
+  {q:"What reagent and conditions are needed for hydrogenation of an alkene?", options:["Br₂ in CH₂Cl₂","H₂ with a Pd, Pt, or Ni catalyst","H₂O with H₂SO₄","HCl at room temperature"], answer:1, explanation:"Hydrogenation (addition of H₂) requires a transition metal catalyst such as Pd, Pt, or Ni to proceed."},
+  {q:"The Kekulé structure of benzene shows:", options:["Alternating single and double bonds in a six-membered ring","A six-membered ring with all single bonds","Three separate double bonds not in a ring","A five-membered ring with one double bond"], answer:0, explanation:"Kekulé proposed benzene as a hexagonal ring with alternating single and double C–C bonds, though we now know it's a resonance hybrid."},
+  {q:"The locator 'para' (p-) indicates two substituents on a benzene ring that are separated by:", options:["One carbon (adjacent positions, 1,2)","Two carbons (1,3 positions)","Three carbons (1,4 positions, directly across)","They are on the same carbon"], answer:2, explanation:"Para means the two substituents are at the 1 and 4 positions — directly across the ring from each other."},
+  {q:"Toluene is the common name for:", options:["Ethylbenzene","Methylbenzene","Propylbenzene","Phenol"], answer:1, explanation:"Toluene is the common (retained) name for methylbenzene — benzene with a –CH₃ group."},
+  {q:"Alcohols have higher boiling points than alkanes of similar molecular weight because:", options:["Alcohols have London dispersion forces only","Alcohols can form hydrogen bonds","Alcohols are nonpolar","Alcohols have weaker intermolecular forces"], answer:1, explanation:"The –OH group in alcohols allows hydrogen bonding between molecules, which requires more energy to overcome than London forces alone."},
+  {q:"As the carbon chain length of an alcohol increases, its solubility in water:", options:["Increases","Decreases","Stays the same","First increases then decreases"], answer:1, explanation:"Longer carbon chains increase the nonpolar portion relative to the polar –OH, making the molecule less water-soluble ('like dissolves like')."},
+  {q:"Amines are characterized by the presence of which atom bonded to carbon?", options:["Oxygen","Sulfur","Nitrogen","Phosphorus"], answer:2, explanation:"Amines contain a nitrogen atom bonded to one, two, or three carbon groups (plus hydrogen to complete the bonding)."},
+  {q:"Carboxylic acids have higher boiling points than alcohols of similar molecular weight because:", options:["They are nonpolar","They form hydrogen-bonded dimers","They have weaker C=O bonds","They lack polar bonds"], answer:1, explanation:"Two carboxylic acid molecules form a hydrogen-bonded dimer through their –COOH groups, effectively doubling the molecular weight and raising the boiling point."},
+  {q:"An ester is formed from the reaction between:", options:["Two alkanes","A carboxylic acid and an alcohol (with loss of H₂O)","Two amines","An aldehyde and a ketone"], answer:1, explanation:"An ester (R–COO–R') is formed when a carboxylic acid reacts with an alcohol, losing water in a condensation reaction."}
+];
+
+let startTime,timerInterval,studentName,studentId;
+function startQuiz(){studentName=document.getElementById('studentName').value.trim();studentId=document.getElementById('studentId').value.trim();if(!studentName||!studentId){alert('Please enter your name and student ID.');return}document.getElementById('studentForm').style.display='none';document.getElementById('quizArea').style.display='block';startTime=Date.now();timerInterval=setInterval(updateTimer,1000);renderQuestions()}
+function updateTimer(){const s=Math.floor((Date.now()-startTime)/1000);const m=Math.floor(s/60);document.getElementById('timer').textContent=`Time: ${String(m).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+function renderQuestions(){const c=document.getElementById('questionsContainer');quizData.forEach((q,i)=>{let html=`<div class="question-card" id="qcard${i}"><div class="q-number">Question ${i+1} of ${quizData.length}</div><div class="q-text">${q.q}</div><div class="options">`;q.options.forEach((o,j)=>{html+=`<div class="option" id="opt${i}_${j}" onclick="selectOption(${i},${j})"><div class="radio"></div><div class="option-text">${o}</div></div>`});html+=`</div><div class="explanation" id="expl${i}">${q.explanation}</div></div>`;c.innerHTML+=html});updateProgress()}
+function selectOption(qi,oi){if(document.getElementById('submitBtn').disabled)return;quizData[qi].options.forEach((_,j)=>{document.getElementById(`opt${qi}_${j}`).classList.remove('selected')});document.getElementById(`opt${qi}_${oi}`).classList.add('selected');quizData[qi].selected=oi;updateProgress()}
+function updateProgress(){const a=quizData.filter(q=>q.selected!==undefined).length;document.getElementById('progressFill').style.width=`${(a/quizData.length)*100}%`}
+function submitQuiz(){const u=quizData.filter(q=>q.selected===undefined).length;if(u>0&&!confirm(`You have ${u} unanswered question(s). Submit anyway?`))return;clearInterval(timerInterval);const elapsed=Math.floor((Date.now()-startTime)/1000);document.getElementById('submitBtn').disabled=true;let score=0;quizData.forEach((q,i)=>{const card=document.getElementById(`qcard${i}`);if(q.selected===q.answer){score++;card.classList.add('correct-card');document.getElementById(`opt${i}_${q.selected}`).classList.add('correct-opt')}else{card.classList.add('wrong-card');if(q.selected!==undefined)document.getElementById(`opt${i}_${q.selected}`).classList.add('wrong-opt');document.getElementById(`opt${i}_${q.answer}`).classList.add('correct-opt')}document.getElementById(`expl${i}`).classList.add('show')});const pct=Math.round((score/quizData.length)*100);const sd=document.getElementById('scoreDisplay');sd.textContent=`${score}/${quizData.length} (${pct}%)`;sd.className=`score-display ${pct>=70?'pass':'fail'}`;document.getElementById('scoreText').textContent=pct>=70?'Great work! Keep it up.':'Review the explanations below and study the material again.';const mins=Math.floor(elapsed/60),secs=elapsed%60,now=new Date().toLocaleString();document.getElementById('copyBox').textContent=`CHEM 111 Quiz 5 Results\nStudent: ${studentName}\nID: ${studentId}\nScore: ${score}/${quizData.length} (${pct}%)\nTime: ${mins}m ${secs}s\nSubmitted: ${now}`;document.getElementById('results').style.display='block';window.scrollTo({top:document.getElementById('results').offsetTop-20,behavior:'smooth'})}
+function copyResults(){const t=document.getElementById('copyBox').textContent;navigator.clipboard.writeText(t).then(()=>{document.getElementById('copyMsg').textContent='✓ Copied to clipboard!'}).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);document.getElementById('copyMsg').textContent='✓ Copied to clipboard!'})}
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHEM 111 – Quiz 4: Chapters 7 &amp; 8</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f1117;--card:#1a1d27;--border:#2a2d3a;--accent:#e17055;--accent2:#fab1a0;--correct:#00b894;--wrong:#d63031;--text:#e2e2e2;--muted:#8a8d9b;--input-bg:#23263a}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:1rem}
+.container{max-width:800px;margin:0 auto}
+header{text-align:center;padding:2rem 0 1rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+header h1{font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:.25rem}
+header p{color:var(--muted);font-size:.95rem}
+.progress-bar{width:100%;height:6px;background:var(--input-bg);border-radius:3px;margin:1.5rem 0;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .4s ease}
+.question-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.25rem;transition:border-color .3s}
+.question-card.correct-card{border-color:var(--correct)}
+.question-card.wrong-card{border-color:var(--wrong)}
+.q-number{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+.q-text{font-size:1.05rem;line-height:1.55;margin-bottom:1rem;color:#fff}
+.options{display:flex;flex-direction:column;gap:.5rem}
+.option{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;background:var(--input-bg)}
+.option:hover{border-color:var(--accent);background:#3d2a1a}
+.option.selected{border-color:var(--accent);background:#45301e}
+.option.correct-opt{border-color:var(--correct);background:#0a3d2e}
+.option.wrong-opt{border-color:var(--wrong);background:#3d1a1a}
+.radio{width:18px;height:18px;border:2px solid var(--muted);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.option.selected .radio{border-color:var(--accent);background:var(--accent)}
+.option.selected .radio::after{content:'';width:6px;height:6px;background:#fff;border-radius:50%}
+.option.correct-opt .radio{border-color:var(--correct);background:var(--correct)}
+.option.wrong-opt .radio{border-color:var(--wrong);background:var(--wrong)}
+.option-text{font-size:.95rem;line-height:1.4}
+.explanation{margin-top:.75rem;padding:.75rem 1rem;background:#1e2230;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:.9rem;line-height:1.5;color:var(--muted);display:none}
+.explanation.show{display:block}
+.actions{text-align:center;padding:2rem 0}
+.btn{font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;padding:.85rem 2.5rem;border:none;border-radius:8px;cursor:pointer;transition:all .2s}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#111}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.results{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:center;display:none}
+.results h2{font-size:1.8rem;margin-bottom:.5rem}
+.score-display{font-size:3.5rem;font-weight:700;margin:1rem 0}
+.score-display.pass{color:var(--correct)}
+.score-display.fail{color:var(--wrong)}
+.results p{color:var(--muted);margin-bottom:1.5rem}
+.student-form{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:2rem}
+.student-form label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.35rem;font-weight:500}
+.student-form input{width:100%;padding:.7rem 1rem;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.95rem;margin-bottom:1rem}
+.student-form input:focus{outline:none;border-color:var(--accent)}
+.copy-box{background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:1rem;margin:1rem 0;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent2);word-break:break-all;text-align:left;line-height:1.6;white-space:pre-wrap}
+.copy-btn{font-family:'DM Sans',sans-serif;font-size:.85rem;padding:.5rem 1.5rem;border:1px solid var(--accent);background:transparent;color:var(--accent2);border-radius:6px;cursor:pointer;margin-top:.5rem;transition:all .2s}
+.copy-btn:hover{background:var(--accent);color:#111}
+.timer{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--muted);text-align:center;margin-bottom:1rem}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>CHEM 111 — Quiz 4</h1>
+<p>Chapters 7 &amp; 8 · Reaction Rates, Equilibrium &amp; Acids and Bases</p>
+</header>
+<div class="student-form" id="studentForm">
+<label for="studentName">Full Name</label>
+<input type="text" id="studentName" placeholder="Enter your full name" autocomplete="name">
+<label for="studentId">Student ID</label>
+<input type="text" id="studentId" placeholder="Enter your student ID">
+<button class="btn btn-primary" onclick="startQuiz()" style="width:100%">Start Quiz</button>
+</div>
+<div id="quizArea" style="display:none">
+<div class="timer" id="timer">Time: 00:00</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div id="questionsContainer"></div>
+<div class="actions"><button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()">Submit Quiz</button></div>
+</div>
+<div class="results" id="results">
+<h2>Quiz Complete!</h2>
+<div class="score-display" id="scoreDisplay"></div>
+<p id="scoreText"></p>
+<div class="copy-box" id="copyBox"></div>
+<button class="copy-btn" onclick="copyResults()">Copy Results to Send to Instructor</button>
+<p id="copyMsg" style="color:var(--correct);margin-top:.5rem;font-size:.85rem"></p>
+</div>
+</div>
+<script>
+const quizData = [
+  {q:"Activation energy is best described as:", options:["The energy released during a chemical reaction","The minimum energy required for a reaction to occur","The energy of the products minus the energy of the reactants","The kinetic energy of all molecules in a system"], answer:1, explanation:"Activation energy (Ea) is the minimum energy that colliding molecules must have for the collision to result in a reaction."},
+  {q:"For most chemical reactions, a 10°C increase in temperature approximately:", options:["Halves the reaction rate","Has no effect on rate","Doubles the reaction rate","Quadruples the reaction rate"], answer:2, explanation:"A common approximation is that for every 10°C increase in temperature, the reaction rate roughly doubles."},
+  {q:"A catalyst increases the rate of a reaction by:", options:["Increasing the temperature of the system","Lowering the activation energy","Increasing the concentration of reactants","Shifting the equilibrium position"], answer:1, explanation:"A catalyst provides an alternative reaction pathway with a lower activation energy, making more collisions effective without being consumed."},
+  {q:"In the energy diagram for an exothermic reaction:", options:["Products have higher energy than reactants","Products have lower energy than reactants","Reactants and products have equal energy","There is no activation energy"], answer:1, explanation:"In an exothermic reaction, energy is released, so products are at a lower energy level than reactants."},
+  {q:"A collision between two reactant molecules will be effective (lead to reaction) only if:", options:["The molecules are moving slowly","The collision energy ≥ activation energy AND molecules are properly oriented","Any collision will result in a reaction","The molecules are at low temperature"], answer:1, explanation:"An effective collision requires both sufficient energy (≥ Ea) and proper orientation of the reacting molecules."},
+  {q:"At chemical equilibrium:", options:["The forward reaction has stopped","The reverse reaction has stopped","The rates of the forward and reverse reactions are equal","All reactants have been converted to products"], answer:2, explanation:"Equilibrium is a dynamic state where the forward and reverse reactions continue at equal rates, so concentrations remain constant."},
+  {q:"For the reaction 2SO₂(g) + O₂(g) ⇌ 2SO₃(g), the equilibrium constant expression is:", options:["K = [SO₃]² / ([SO₂]² × [O₂])","K = [SO₂]² × [O₂] / [SO₃]²","K = [SO₃] / ([SO₂] × [O₂])","K = 2[SO₃] / (2[SO₂] × [O₂])"], answer:0, explanation:"K = products/reactants, each raised to its coefficient: K = [SO₃]² / ([SO₂]²[O₂])."},
+  {q:"According to Le Chatelier's principle, adding more reactant to a system at equilibrium will:", options:["Shift equilibrium toward reactants","Have no effect on equilibrium","Shift equilibrium toward products","Stop the reaction entirely"], answer:2, explanation:"Adding a reactant increases the rate of the forward reaction, shifting equilibrium toward products to relieve the stress."},
+  {q:"For the exothermic reaction A + B ⇌ C + heat, increasing the temperature will:", options:["Shift equilibrium toward products (right)","Shift equilibrium toward reactants (left)","Have no effect on equilibrium","Increase the value of K"], answer:1, explanation:"For an exothermic reaction, heat is a 'product.' Adding heat (raising T) shifts equilibrium toward reactants (left)."},
+  {q:"Adding a catalyst to a reaction at equilibrium:", options:["Shifts equilibrium toward products","Shifts equilibrium toward reactants","Does not change the position of equilibrium","Increases the equilibrium constant"], answer:2, explanation:"A catalyst increases both forward and reverse rates equally. It helps reach equilibrium faster but does not change the equilibrium position or K."},
+  {q:"According to the Arrhenius definition, a base is a substance that produces:", options:["H₃O⁺ ions in aqueous solution","OH⁻ ions in aqueous solution","H⁺ ions in aqueous solution","CO₂ in aqueous solution"], answer:1, explanation:"Arrhenius defined a base as a substance that produces hydroxide ions (OH⁻) in aqueous solution."},
+  {q:"In Brønsted–Lowry theory, an acid is defined as a:", options:["Proton acceptor","Proton donor","Electron donor","Electron acceptor"], answer:1, explanation:"A Brønsted–Lowry acid is a proton (H⁺) donor. A Brønsted–Lowry base is a proton acceptor."},
+  {q:"What is the conjugate base of acetic acid (CH₃COOH)?", options:["CH₃COO⁻ (acetate ion)","H₃O⁺ (hydronium ion)","CH₃COOH₂⁺","OH⁻"], answer:0, explanation:"When acetic acid donates a proton, it becomes acetate ion (CH₃COO⁻), which is its conjugate base."},
+  {q:"The ion product of water (Kw) at 25°C is:", options:["1.0 × 10⁻⁷","1.0 × 10⁻¹⁴","1.0 × 10⁻¹","7.0"], answer:1, explanation:"Kw = [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴ at 25°C."},
+  {q:"A solution with pH = 3.0 has a hydronium ion concentration of:", options:["3.0 M","1.0 × 10⁻³ M","1.0 × 10⁻¹¹ M","0.30 M"], answer:1, explanation:"pH = −log[H₃O⁺], so [H₃O⁺] = 10⁻pH = 10⁻³ = 1.0 × 10⁻³ M."},
+  {q:"If the pH of a solution is 4.0, the pOH is:", options:["4.0","7.0","10.0","14.0"], answer:2, explanation:"pH + pOH = 14. So pOH = 14 − 4.0 = 10.0."},
+  {q:"Which of the following is a strong acid?", options:["CH₃COOH (acetic acid)","HCN (hydrocyanic acid)","H₂SO₄ (sulfuric acid)","H₂CO₃ (carbonic acid)"], answer:2, explanation:"H₂SO₄ is one of the six strong acids that completely dissociates in water. The others listed are weak acids."},
+  {q:"A buffer solution is best described as:", options:["A solution of a strong acid and a strong base","A solution that resists pH change when limited acid or base is added","A solution with pH exactly 7.0","A supersaturated solution"], answer:1, explanation:"A buffer contains a weak acid and its conjugate base (or vice versa) and resists pH changes when small amounts of acid or base are added."},
+  {q:"The Henderson–Hasselbalch equation is: pH = pKₐ + log([A⁻]/[HA]). When [A⁻] = [HA], the pH equals:", options:["7.00","0","pKₐ","14 − pKₐ"], answer:2, explanation:"When [A⁻] = [HA], log(1) = 0, so pH = pKₐ + 0 = pKₐ."},
+  {q:"In the neutralization reaction HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l), the net ionic equation is:", options:["Na⁺ + Cl⁻ → NaCl","HCl + NaOH → NaCl + H₂O","H₃O⁺ + OH⁻ → 2H₂O","H⁺ + Cl⁻ → HCl"], answer:2, explanation:"Removing spectator ions (Na⁺, Cl⁻), the net ionic equation is H₃O⁺ + OH⁻ → 2H₂O."}
+];
+
+let startTime,timerInterval,studentName,studentId;
+function startQuiz(){studentName=document.getElementById('studentName').value.trim();studentId=document.getElementById('studentId').value.trim();if(!studentName||!studentId){alert('Please enter your name and student ID.');return}document.getElementById('studentForm').style.display='none';document.getElementById('quizArea').style.display='block';startTime=Date.now();timerInterval=setInterval(updateTimer,1000);renderQuestions()}
+function updateTimer(){const s=Math.floor((Date.now()-startTime)/1000);const m=Math.floor(s/60);document.getElementById('timer').textContent=`Time: ${String(m).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+function renderQuestions(){const c=document.getElementById('questionsContainer');quizData.forEach((q,i)=>{let html=`<div class="question-card" id="qcard${i}"><div class="q-number">Question ${i+1} of ${quizData.length}</div><div class="q-text">${q.q}</div><div class="options">`;q.options.forEach((o,j)=>{html+=`<div class="option" id="opt${i}_${j}" onclick="selectOption(${i},${j})"><div class="radio"></div><div class="option-text">${o}</div></div>`});html+=`</div><div class="explanation" id="expl${i}">${q.explanation}</div></div>`;c.innerHTML+=html});updateProgress()}
+function selectOption(qi,oi){if(document.getElementById('submitBtn').disabled)return;quizData[qi].options.forEach((_,j)=>{document.getElementById(`opt${qi}_${j}`).classList.remove('selected')});document.getElementById(`opt${qi}_${oi}`).classList.add('selected');quizData[qi].selected=oi;updateProgress()}
+function updateProgress(){const a=quizData.filter(q=>q.selected!==undefined).length;document.getElementById('progressFill').style.width=`${(a/quizData.length)*100}%`}
+function submitQuiz(){const u=quizData.filter(q=>q.selected===undefined).length;if(u>0&&!confirm(`You have ${u} unanswered question(s). Submit anyway?`))return;clearInterval(timerInterval);const elapsed=Math.floor((Date.now()-startTime)/1000);document.getElementById('submitBtn').disabled=true;let score=0;quizData.forEach((q,i)=>{const card=document.getElementById(`qcard${i}`);if(q.selected===q.answer){score++;card.classList.add('correct-card');document.getElementById(`opt${i}_${q.selected}`).classList.add('correct-opt')}else{card.classList.add('wrong-card');if(q.selected!==undefined)document.getElementById(`opt${i}_${q.selected}`).classList.add('wrong-opt');document.getElementById(`opt${i}_${q.answer}`).classList.add('correct-opt')}document.getElementById(`expl${i}`).classList.add('show')});const pct=Math.round((score/quizData.length)*100);const sd=document.getElementById('scoreDisplay');sd.textContent=`${score}/${quizData.length} (${pct}%)`;sd.className=`score-display ${pct>=70?'pass':'fail'}`;document.getElementById('scoreText').textContent=pct>=70?'Great work! Keep it up.':'Review the explanations below and study the material again.';const mins=Math.floor(elapsed/60),secs=elapsed%60,now=new Date().toLocaleString();document.getElementById('copyBox').textContent=`CHEM 111 Quiz 4 Results\nStudent: ${studentName}\nID: ${studentId}\nScore: ${score}/${quizData.length} (${pct}%)\nTime: ${mins}m ${secs}s\nSubmitted: ${now}`;document.getElementById('results').style.display='block';window.scrollTo({top:document.getElementById('results').offsetTop-20,behavior:'smooth'})}
+function copyResults(){const t=document.getElementById('copyBox').textContent;navigator.clipboard.writeText(t).then(()=>{document.getElementById('copyMsg').textContent='✓ Copied to clipboard!'}).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);document.getElementById('copyMsg').textContent='✓ Copied to clipboard!'})}
+</script>
+</body>
+</html>

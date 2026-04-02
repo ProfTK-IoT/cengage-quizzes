@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHEM 111 – Quiz 3: Chapters 5 &amp; 6</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f1117;--card:#1a1d27;--border:#2a2d3a;--accent:#00b894;--accent2:#55efc4;--correct:#00b894;--wrong:#d63031;--text:#e2e2e2;--muted:#8a8d9b;--input-bg:#23263a}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:1rem}
+.container{max-width:800px;margin:0 auto}
+header{text-align:center;padding:2rem 0 1rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+header h1{font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:.25rem}
+header p{color:var(--muted);font-size:.95rem}
+.progress-bar{width:100%;height:6px;background:var(--input-bg);border-radius:3px;margin:1.5rem 0;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .4s ease}
+.question-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.25rem;transition:border-color .3s}
+.question-card.correct-card{border-color:var(--correct)}
+.question-card.wrong-card{border-color:var(--wrong)}
+.q-number{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+.q-text{font-size:1.05rem;line-height:1.55;margin-bottom:1rem;color:#fff}
+.options{display:flex;flex-direction:column;gap:.5rem}
+.option{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;background:var(--input-bg)}
+.option:hover{border-color:var(--accent);background:#1a3d2e}
+.option.selected{border-color:var(--accent);background:#1a4535}
+.option.correct-opt{border-color:var(--correct);background:#0a3d2e}
+.option.wrong-opt{border-color:var(--wrong);background:#3d1a1a}
+.option input{display:none}
+.radio{width:18px;height:18px;border:2px solid var(--muted);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.option.selected .radio{border-color:var(--accent);background:var(--accent)}
+.option.selected .radio::after{content:'';width:6px;height:6px;background:#fff;border-radius:50%}
+.option.correct-opt .radio{border-color:var(--correct);background:var(--correct)}
+.option.wrong-opt .radio{border-color:var(--wrong);background:var(--wrong)}
+.option-text{font-size:.95rem;line-height:1.4}
+.explanation{margin-top:.75rem;padding:.75rem 1rem;background:#1e2230;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:.9rem;line-height:1.5;color:var(--muted);display:none}
+.explanation.show{display:block}
+.actions{text-align:center;padding:2rem 0}
+.btn{font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;padding:.85rem 2.5rem;border:none;border-radius:8px;cursor:pointer;transition:all .2s}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#111}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.results{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:center;display:none}
+.results h2{font-size:1.8rem;margin-bottom:.5rem}
+.score-display{font-size:3.5rem;font-weight:700;margin:1rem 0}
+.score-display.pass{color:var(--correct)}
+.score-display.fail{color:var(--wrong)}
+.results p{color:var(--muted);margin-bottom:1.5rem}
+.student-form{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:2rem}
+.student-form label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.35rem;font-weight:500}
+.student-form input{width:100%;padding:.7rem 1rem;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.95rem;margin-bottom:1rem}
+.student-form input:focus{outline:none;border-color:var(--accent)}
+.copy-box{background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:1rem;margin:1rem 0;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent2);word-break:break-all;text-align:left;line-height:1.6;white-space:pre-wrap}
+.copy-btn{font-family:'DM Sans',sans-serif;font-size:.85rem;padding:.5rem 1.5rem;border:1px solid var(--accent);background:transparent;color:var(--accent2);border-radius:6px;cursor:pointer;margin-top:.5rem;transition:all .2s}
+.copy-btn:hover{background:var(--accent);color:#111}
+.timer{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--muted);text-align:center;margin-bottom:1rem}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>CHEM 111 — Quiz 3</h1>
+<p>Chapters 5 &amp; 6 · Gases, Liquids, Solids &amp; Solutions and Colloids</p>
+</header>
+<div class="student-form" id="studentForm">
+<label for="studentName">Full Name</label>
+<input type="text" id="studentName" placeholder="Enter your full name" autocomplete="name">
+<label for="studentId">Student ID</label>
+<input type="text" id="studentId" placeholder="Enter your student ID">
+<button class="btn btn-primary" onclick="startQuiz()" style="width:100%">Start Quiz</button>
+</div>
+<div id="quizArea" style="display:none">
+<div class="timer" id="timer">Time: 00:00</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div id="questionsContainer"></div>
+<div class="actions"><button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()">Submit Quiz</button></div>
+</div>
+<div class="results" id="results">
+<h2>Quiz Complete!</h2>
+<div class="score-display" id="scoreDisplay"></div>
+<p id="scoreText"></p>
+<div class="copy-box" id="copyBox"></div>
+<button class="copy-btn" onclick="copyResults()">Copy Results to Send to Instructor</button>
+<p id="copyMsg" style="color:var(--correct);margin-top:.5rem;font-size:.85rem"></p>
+</div>
+</div>
+<script>
+const quizData = [
+  {q:"Standard temperature and pressure (STP) is defined as:", options:["25°C and 1 atm","0°C (273 K) and 1 atm","100°C and 760 mmHg","0°C and 760 torr (both B and D)"], answer:3, explanation:"STP is 0°C (273 K) and 1 atm, which is equivalent to 760 mmHg or 760 torr. Both B and D are correct statements."},
+  {q:"Boyle's law states that for a fixed mass of gas at constant temperature:", options:["Volume is directly proportional to pressure","Volume is inversely proportional to pressure","Pressure is directly proportional to temperature","Volume is directly proportional to temperature"], answer:1, explanation:"Boyle's law: PV = constant (at constant T). As pressure increases, volume decreases proportionally."},
+  {q:"A gas occupies 4.00 L at 2.00 atm. What volume will it occupy at 8.00 atm (constant temperature)?", options:["16.0 L","2.00 L","1.00 L","0.500 L"], answer:2, explanation:"Using P₁V₁ = P₂V₂: V₂ = (2.00 × 4.00)/8.00 = 1.00 L."},
+  {q:"According to the ideal gas law (PV = nRT), what is the value of R?", options:["8.314 L·atm/(mol·K)","0.0821 L·atm/(mol·K)","1.987 cal/(mol·K)","22.4 L/mol"], answer:1, explanation:"R = PV/nT = (1.00 atm × 22.4 L)/(1.00 mol × 273 K) = 0.0821 L·atm/(mol·K)."},
+  {q:"Dalton's law of partial pressures states that the total pressure of a gas mixture equals:", options:["The product of all individual gas pressures","The average of all individual gas pressures","The sum of the partial pressures of each gas","The partial pressure of the most abundant gas"], answer:2, explanation:"Dalton's law: P_total = P₁ + P₂ + P₃ + ... The total pressure is the sum of individual partial pressures."},
+  {q:"Which intermolecular force is the strongest?", options:["London dispersion forces","Dipole–dipole interactions","Hydrogen bonds","All are equal in strength"], answer:2, explanation:"Hydrogen bonds (2–10 kcal/mol) are stronger than dipole–dipole (1–6 kcal/mol) and London dispersion forces (0.01–2 kcal/mol)."},
+  {q:"Hydrogen bonding occurs between molecules that have:", options:["Any polar bond","Only C–H bonds","O–H or N–H bonds near an O or N atom","Only ionic bonds"], answer:2, explanation:"Hydrogen bonds form when H bonded to a highly electronegative atom (O or N) interacts with a nearby O or N with a lone pair."},
+  {q:"Why does water have a higher boiling point than methane, despite their similar molecular weights?", options:["Water has stronger London dispersion forces","Water molecules form hydrogen bonds; methane only has London forces","Methane is more polar than water","Water has weaker intermolecular forces"], answer:1, explanation:"Water (MW 18) has strong hydrogen bonding between molecules, while methane (MW 16) only has very weak London dispersion forces."},
+  {q:"The boiling point of a liquid is the temperature at which:", options:["All molecules stop moving","The vapor pressure equals atmospheric pressure","The liquid becomes a solid","The density equals 1.00 g/mL"], answer:1, explanation:"A liquid boils when its vapor pressure equals the external atmospheric pressure."},
+  {q:"Surface tension in a liquid results from:", options:["Gravity pulling molecules downward","Uneven intermolecular attractions at the liquid–gas interface","Chemical reactions at the surface","Pressure from the atmosphere"], answer:1, explanation:"Molecules at the surface experience a net inward pull (attractions from interior molecules are greater than from the gas above), creating an elastic-like skin."},
+  {q:"Which describes a saturated solution?", options:["A solution with very little solute","A solution containing the maximum amount of solute that can dissolve at equilibrium","A solution with more solute than it can hold","A solution where no solute has dissolved"], answer:1, explanation:"A saturated solution contains the maximum solute dissolved at a given temperature at equilibrium."},
+  {q:"What is the molarity of a solution prepared by dissolving 11.7 g of NaCl (MW = 58.5 g/mol) in enough water to make 500 mL of solution?", options:["0.100 M","0.200 M","0.400 M","0.500 M"], answer:2, explanation:"mol = 11.7/58.5 = 0.200 mol. M = 0.200 mol / 0.500 L = 0.400 M."},
+  {q:"According to the solubility rule \"like dissolves like,\" which solute would be most soluble in water?", options:["Benzene (C₆H₆)","Hexane (C₆H₁₄)","Table sugar (C₁₂H₂₂O₁₁)","Carbon tetrachloride (CCl₄)"], answer:2, explanation:"Sugar has many –OH groups that can hydrogen bond with water, making it very soluble. The others are nonpolar."},
+  {q:"When using the dilution equation M₁V₁ = M₂V₂, which quantity is being conserved?", options:["Volume of solvent","Mass of solution","Moles of solute","Concentration of solute"], answer:2, explanation:"Dilution changes volume and concentration but not the number of moles of solute: n = MV remains constant."},
+  {q:"One mole of K₂SO₄ dissolved in 1000 g of water lowers the freezing point by approximately:", options:["1.86°C","3.72°C","5.58°C","7.44°C"], answer:2, explanation:"K₂SO₄ → 2K⁺ + SO₄²⁻ = 3 ions. ΔT = 3 × 1.86°C = 5.58°C."},
+  {q:"Osmosis is the movement of:", options:["Solute through a semipermeable membrane from low to high concentration","Solvent through a semipermeable membrane from low solute to high solute concentration","Both solute and solvent across any membrane","Ions through a nonpermeable barrier"], answer:1, explanation:"Osmosis is the movement of solvent (not solute) through a semipermeable membrane from a region of lower solute concentration to higher solute concentration."},
+  {q:"A solution that has the same osmolarity as blood plasma is called:", options:["Hypertonic","Hypotonic","Isotonic","Supersaturated"], answer:2, explanation:"Isotonic solutions have the same osmolarity as blood plasma (~0.30 osmol), so no net water movement occurs across cell membranes."},
+  {q:"Hemolysis occurs when red blood cells are placed in a:", options:["Hypertonic solution","Isotonic solution","Hypotonic solution","Saturated NaCl solution"], answer:2, explanation:"In a hypotonic solution (lower osmolarity than blood), water enters the cells by osmosis, causing them to swell and burst (hemolyze)."},
+  {q:"Which type of mixture exhibits the Tyndall effect?", options:["True solution","Colloid","Pure solvent","Suspension that has settled"], answer:1, explanation:"Colloidal particles are large enough to scatter light (Tyndall effect) but small enough to remain dispersed."},
+  {q:"A strong electrolyte is a compound that:", options:["Does not dissolve in water","Partially dissociates into ions in water","Completely dissociates into ions in water","Conducts electricity only when molten"], answer:2, explanation:"A strong electrolyte dissociates completely into ions when dissolved in water, allowing full electrical conductivity."}
+];
+
+let startTime,timerInterval,studentName,studentId;
+function startQuiz(){studentName=document.getElementById('studentName').value.trim();studentId=document.getElementById('studentId').value.trim();if(!studentName||!studentId){alert('Please enter your name and student ID.');return}document.getElementById('studentForm').style.display='none';document.getElementById('quizArea').style.display='block';startTime=Date.now();timerInterval=setInterval(updateTimer,1000);renderQuestions()}
+function updateTimer(){const s=Math.floor((Date.now()-startTime)/1000);const m=Math.floor(s/60);document.getElementById('timer').textContent=`Time: ${String(m).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+function renderQuestions(){const c=document.getElementById('questionsContainer');quizData.forEach((q,i)=>{let html=`<div class="question-card" id="qcard${i}"><div class="q-number">Question ${i+1} of ${quizData.length}</div><div class="q-text">${q.q}</div><div class="options">`;q.options.forEach((o,j)=>{html+=`<div class="option" id="opt${i}_${j}" onclick="selectOption(${i},${j})"><div class="radio"></div><div class="option-text">${o}</div></div>`});html+=`</div><div class="explanation" id="expl${i}">${q.explanation}</div></div>`;c.innerHTML+=html});updateProgress()}
+function selectOption(qi,oi){if(document.getElementById('submitBtn').disabled)return;quizData[qi].options.forEach((_,j)=>{document.getElementById(`opt${qi}_${j}`).classList.remove('selected')});document.getElementById(`opt${qi}_${oi}`).classList.add('selected');quizData[qi].selected=oi;updateProgress()}
+function updateProgress(){const a=quizData.filter(q=>q.selected!==undefined).length;document.getElementById('progressFill').style.width=`${(a/quizData.length)*100}%`}
+function submitQuiz(){const u=quizData.filter(q=>q.selected===undefined).length;if(u>0&&!confirm(`You have ${u} unanswered question(s). Submit anyway?`))return;clearInterval(timerInterval);const elapsed=Math.floor((Date.now()-startTime)/1000);document.getElementById('submitBtn').disabled=true;let score=0;quizData.forEach((q,i)=>{const card=document.getElementById(`qcard${i}`);if(q.selected===q.answer){score++;card.classList.add('correct-card');document.getElementById(`opt${i}_${q.selected}`).classList.add('correct-opt')}else{card.classList.add('wrong-card');if(q.selected!==undefined)document.getElementById(`opt${i}_${q.selected}`).classList.add('wrong-opt');document.getElementById(`opt${i}_${q.answer}`).classList.add('correct-opt')}document.getElementById(`expl${i}`).classList.add('show')});const pct=Math.round((score/quizData.length)*100);const sd=document.getElementById('scoreDisplay');sd.textContent=`${score}/${quizData.length} (${pct}%)`;sd.className=`score-display ${pct>=70?'pass':'fail'}`;document.getElementById('scoreText').textContent=pct>=70?'Great work! Keep it up.':'Review the explanations below and study the material again.';const mins=Math.floor(elapsed/60),secs=elapsed%60,now=new Date().toLocaleString();document.getElementById('copyBox').textContent=`CHEM 111 Quiz 3 Results\nStudent: ${studentName}\nID: ${studentId}\nScore: ${score}/${quizData.length} (${pct}%)\nTime: ${mins}m ${secs}s\nSubmitted: ${now}`;document.getElementById('results').style.display='block';window.scrollTo({top:document.getElementById('results').offsetTop-20,behavior:'smooth'})}
+function copyResults(){const t=document.getElementById('copyBox').textContent;navigator.clipboard.writeText(t).then(()=>{document.getElementById('copyMsg').textContent='✓ Copied to clipboard!'}).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);document.getElementById('copyMsg').textContent='✓ Copied to clipboard!'})}
+</script>
+</body>
+</html>

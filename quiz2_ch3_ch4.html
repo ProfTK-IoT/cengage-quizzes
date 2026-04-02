@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHEM 111 – Quiz 2: Chapters 3 &amp; 4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f1117;--card:#1a1d27;--border:#2a2d3a;--accent:#6c5ce7;--accent2:#a29bfe;--correct:#00b894;--wrong:#d63031;--text:#e2e2e2;--muted:#8a8d9b;--input-bg:#23263a}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:1rem}
+.container{max-width:800px;margin:0 auto}
+header{text-align:center;padding:2rem 0 1rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+header h1{font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:.25rem}
+header p{color:var(--muted);font-size:.95rem}
+.progress-bar{width:100%;height:6px;background:var(--input-bg);border-radius:3px;margin:1.5rem 0;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .4s ease}
+.question-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.25rem;transition:border-color .3s}
+.question-card.correct-card{border-color:var(--correct)}
+.question-card.wrong-card{border-color:var(--wrong)}
+.q-number{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+.q-text{font-size:1.05rem;line-height:1.55;margin-bottom:1rem;color:#fff}
+.options{display:flex;flex-direction:column;gap:.5rem}
+.option{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;background:var(--input-bg)}
+.option:hover{border-color:var(--accent);background:#262940}
+.option.selected{border-color:var(--accent);background:#2d2a5e}
+.option.correct-opt{border-color:var(--correct);background:#0a3d2e}
+.option.wrong-opt{border-color:var(--wrong);background:#3d1a1a}
+.option input{display:none}
+.radio{width:18px;height:18px;border:2px solid var(--muted);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.option.selected .radio{border-color:var(--accent);background:var(--accent)}
+.option.selected .radio::after{content:'';width:6px;height:6px;background:#fff;border-radius:50%}
+.option.correct-opt .radio{border-color:var(--correct);background:var(--correct)}
+.option.wrong-opt .radio{border-color:var(--wrong);background:var(--wrong)}
+.option-text{font-size:.95rem;line-height:1.4}
+.explanation{margin-top:.75rem;padding:.75rem 1rem;background:#1e2230;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:.9rem;line-height:1.5;color:var(--muted);display:none}
+.explanation.show{display:block}
+.actions{text-align:center;padding:2rem 0}
+.btn{font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;padding:.85rem 2.5rem;border:none;border-radius:8px;cursor:pointer;transition:all .2s}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.results{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:center;display:none}
+.results h2{font-size:1.8rem;margin-bottom:.5rem}
+.score-display{font-size:3.5rem;font-weight:700;margin:1rem 0}
+.score-display.pass{color:var(--correct)}
+.score-display.fail{color:var(--wrong)}
+.results p{color:var(--muted);margin-bottom:1.5rem}
+.student-form{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:2rem}
+.student-form label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.35rem;font-weight:500}
+.student-form input{width:100%;padding:.7rem 1rem;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.95rem;margin-bottom:1rem}
+.student-form input:focus{outline:none;border-color:var(--accent)}
+.copy-box{background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:1rem;margin:1rem 0;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent2);word-break:break-all;text-align:left;line-height:1.6}
+.copy-btn{font-family:'DM Sans',sans-serif;font-size:.85rem;padding:.5rem 1.5rem;border:1px solid var(--accent);background:transparent;color:var(--accent2);border-radius:6px;cursor:pointer;margin-top:.5rem;transition:all .2s}
+.copy-btn:hover{background:var(--accent);color:#fff}
+.timer{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--muted);text-align:center;margin-bottom:1rem}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>CHEM 111 — Quiz 2</h1>
+<p>Chapters 3 &amp; 4 · Chemical Bonds &amp; Chemical Reactions</p>
+</header>
+
+<div class="student-form" id="studentForm">
+<label for="studentName">Full Name</label>
+<input type="text" id="studentName" placeholder="Enter your full name" autocomplete="name">
+<label for="studentId">Student ID</label>
+<input type="text" id="studentId" placeholder="Enter your student ID">
+<button class="btn btn-primary" onclick="startQuiz()" style="width:100%">Start Quiz</button>
+</div>
+
+<div id="quizArea" style="display:none">
+<div class="timer" id="timer">Time: 00:00</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div id="questionsContainer"></div>
+<div class="actions">
+<button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()">Submit Quiz</button>
+</div>
+</div>
+
+<div class="results" id="results">
+<h2>Quiz Complete!</h2>
+<div class="score-display" id="scoreDisplay"></div>
+<p id="scoreText"></p>
+<div class="copy-box" id="copyBox"></div>
+<button class="copy-btn" onclick="copyResults()">Copy Results to Send to Instructor</button>
+<p id="copyMsg" style="color:var(--correct);margin-top:.5rem;font-size:.85rem"></p>
+</div>
+</div>
+
+<script>
+const quizData = [
+  {q:"According to the Lewis model, an ionic bond forms by:", options:["Sharing electrons equally between two nonmetals","Transferring valence electrons from a less electronegative atom to a more electronegative atom","Delocalizing electrons across a metallic lattice","Forming hydrogen bonds between polar molecules"], answer:1, explanation:"An ionic bond results from transferring electrons from an atom of lower electronegativity to one of higher electronegativity, forming cations and anions that attract each other."},
+  {q:"What is the name of the ion Fe³⁺ using the systematic (IUPAC) naming convention?", options:["Ferrous ion","Iron(II) ion","Iron(III) ion","Ferric oxide"], answer:2, explanation:"The systematic name uses a Roman numeral in parentheses to show charge. Fe³⁺ = iron(III) ion. 'Ferric' is the older common name."},
+  {q:"When determining whether a bond is ionic, polar covalent, or nonpolar covalent, you compare:", options:["Atomic masses of the bonded atoms","Ionization energies of the bonded atoms","Electronegativity values of the bonded atoms","The number of valence electrons on each atom"], answer:2, explanation:"The electronegativity difference determines bond type: <0.5 = nonpolar covalent, 0.5–1.9 = polar covalent, >1.9 = ionic."},
+  {q:"What is the molecular shape of NH₃ as predicted by VSEPR?", options:["Tetrahedral","Trigonal planar","Pyramidal","Bent"], answer:2, explanation:"Nitrogen in NH₃ has 4 electron regions (3 bonds + 1 lone pair). The electron pair geometry is tetrahedral, but the molecular shape (considering only atoms) is pyramidal."},
+  {q:"Which formula represents the correct ionic compound formed between Al³⁺ and O²⁻?", options:["AlO","Al₂O₃","Al₃O₂","AlO₃"], answer:1, explanation:"To balance charges: 2 Al³⁺ (total +6) and 3 O²⁻ (total −6) → Al₂O₃."},
+  {q:"In a polar covalent bond, the atom with the higher electronegativity acquires:", options:["A full positive charge","A partial positive charge (δ+)","A partial negative charge (δ−)","No charge at all"], answer:2, explanation:"The more electronegative atom pulls shared electrons closer, acquiring a partial negative charge (δ−)."},
+  {q:"CO₂ has two polar C=O bonds. Why is the overall molecule nonpolar?", options:["The C=O bonds are actually nonpolar","The bond dipoles cancel because CO₂ is linear","Carbon has no lone pairs","Oxygen is not electronegative enough"], answer:1, explanation:"CO₂ is linear (180°), so the two equal but opposite C=O bond dipoles cancel, resulting in a net dipole moment of zero."},
+  {q:"How many valence electrons are in the Lewis structure of H₂CO₃ (carbonic acid)?", options:["18","20","24","12"], answer:2, explanation:"C has 4, each O has 6 (×3 = 18), each H has 1 (×2 = 2). Total = 4 + 18 + 2 = 24 valence electrons."},
+  {q:"Which of the following is NOT a requirement for resonance contributing structures?", options:["They must have the same number of valence electrons","They must differ only in the distribution of valence electrons","The positions of all nuclei must remain the same","They must have different numbers of paired and unpaired electrons"], answer:3, explanation:"All contributing structures must have the same number of paired and unpaired electrons, the same arrangement of nuclei, and only differ in electron distribution."},
+  {q:"In VSEPR theory, what bond angle is associated with a trigonal planar electron geometry?", options:["109.5°","90°","120°","180°"], answer:2, explanation:"Trigonal planar geometry has three regions of electron density separated by 120°."},
+  {q:"What are spectator ions?", options:["Ions that precipitate out of solution","Ions that do not participate in a net ionic equation","Ions that act as catalysts","Ions that change oxidation states"], answer:1, explanation:"Spectator ions are present in solution but do not participate in the reaction; they appear on both sides of the equation and are omitted from the net ionic equation."},
+  {q:"In the reaction Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s), which species is oxidized?", options:["Cu²⁺","Cu(s)","Zn²⁺","Zn(s)"], answer:3, explanation:"Zinc metal loses 2 electrons (Zn → Zn²⁺ + 2e⁻), so it is oxidized. Cu²⁺ gains electrons and is reduced."},
+  {q:"Which balanced equation correctly represents the combustion of propane (C₃H₈)?", options:["C₃H₈ + 3O₂ → 3CO₂ + 4H₂O","C₃H₈ + 5O₂ → 3CO₂ + 4H₂O","C₃H₈ + 5O₂ → 3CO + 4H₂O","2C₃H₈ + 7O₂ → 6CO₂ + 8H₂O"], answer:1, explanation:"C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. Check: 3C, 8H, 10O on each side."},
+  {q:"Avogadro's number is approximately:", options:["6.02 × 10²³","6.02 × 10⁻²³","3.01 × 10²³","1.66 × 10⁻²⁴"], answer:0, explanation:"One mole of any substance contains 6.02 × 10²³ formula units (Avogadro's number)."},
+  {q:"What is the molar mass of CaCO₃?", options:["84.1 g/mol","100.1 g/mol","110.0 g/mol","60.1 g/mol"], answer:1, explanation:"Ca = 40.1, C = 12.0, O₃ = 3(16.0) = 48.0. Total = 40.1 + 12.0 + 48.0 = 100.1 g/mol."},
+  {q:"In a limiting reagent problem, the limiting reagent is:", options:["The reagent present in the largest amount","The reagent used up first","The reagent that is a catalyst","The reagent with the highest molar mass"], answer:1, explanation:"The limiting reagent is completely consumed first and determines the maximum amount of product formed."},
+  {q:"If the theoretical yield of a reaction is 60.0 g and the actual yield is 45.0 g, what is the percent yield?", options:["133%","75.0%","25.0%","45.0%"], answer:1, explanation:"Percent yield = (actual/theoretical) × 100 = (45.0/60.0) × 100 = 75.0%."},
+  {q:"How many calories are needed to heat 200 g of water from 25°C to 75°C? (SH of water = 1.00 cal/g·°C)", options:["5,000 cal","10,000 cal","15,000 cal","1,000 cal"], answer:1, explanation:"q = SH × m × ΔT = 1.00 × 200 × (75 − 25) = 1.00 × 200 × 50 = 10,000 cal."},
+  {q:"An exothermic reaction is one that:", options:["Absorbs heat from the surroundings","Releases heat to the surroundings","Has no change in enthalpy","Requires a catalyst to proceed"], answer:1, explanation:"Exothermic reactions release heat; the energy of the products is lower than the energy of the reactants."},
+  {q:"How many grams of NaOH are needed to prepare 500 mL of a 0.200 M solution? (Molar mass NaOH = 40.0 g/mol)", options:["2.00 g","4.00 g","8.00 g","10.0 g"], answer:1, explanation:"mol = M × V = 0.200 × 0.500 L = 0.100 mol. grams = 0.100 × 40.0 = 4.00 g."}
+];
+
+let startTime, timerInterval, studentName, studentId;
+
+function startQuiz(){
+  studentName=document.getElementById('studentName').value.trim();
+  studentId=document.getElementById('studentId').value.trim();
+  if(!studentName||!studentId){alert('Please enter your name and student ID.');return}
+  document.getElementById('studentForm').style.display='none';
+  document.getElementById('quizArea').style.display='block';
+  startTime=Date.now();
+  timerInterval=setInterval(updateTimer,1000);
+  renderQuestions();
+}
+
+function updateTimer(){
+  const s=Math.floor((Date.now()-startTime)/1000);
+  const m=Math.floor(s/60);
+  document.getElementById('timer').textContent=`Time: ${String(m).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+}
+
+function renderQuestions(){
+  const c=document.getElementById('questionsContainer');
+  quizData.forEach((q,i)=>{
+    let html=`<div class="question-card" id="qcard${i}"><div class="q-number">Question ${i+1} of ${quizData.length}</div><div class="q-text">${q.q}</div><div class="options">`;
+    q.options.forEach((o,j)=>{
+      html+=`<div class="option" id="opt${i}_${j}" onclick="selectOption(${i},${j})"><div class="radio"></div><div class="option-text">${o}</div></div>`;
+    });
+    html+=`</div><div class="explanation" id="expl${i}">${q.explanation}</div></div>`;
+    c.innerHTML+=html;
+  });
+  updateProgress();
+}
+
+function selectOption(qi,oi){
+  if(document.getElementById('submitBtn').disabled)return;
+  quizData[qi].options.forEach((_,j)=>{document.getElementById(`opt${qi}_${j}`).classList.remove('selected')});
+  document.getElementById(`opt${qi}_${oi}`).classList.add('selected');
+  quizData[qi].selected=oi;
+  updateProgress();
+}
+
+function updateProgress(){
+  const answered=quizData.filter(q=>q.selected!==undefined).length;
+  document.getElementById('progressFill').style.width=`${(answered/quizData.length)*100}%`;
+}
+
+function submitQuiz(){
+  const unanswered=quizData.filter(q=>q.selected===undefined).length;
+  if(unanswered>0&&!confirm(`You have ${unanswered} unanswered question(s). Submit anyway?`))return;
+  clearInterval(timerInterval);
+  const elapsed=Math.floor((Date.now()-startTime)/1000);
+  document.getElementById('submitBtn').disabled=true;
+  let score=0;
+  quizData.forEach((q,i)=>{
+    const card=document.getElementById(`qcard${i}`);
+    if(q.selected===q.answer){score++;card.classList.add('correct-card');document.getElementById(`opt${i}_${q.selected}`).classList.add('correct-opt')}
+    else{card.classList.add('wrong-card');if(q.selected!==undefined)document.getElementById(`opt${i}_${q.selected}`).classList.add('wrong-opt');document.getElementById(`opt${i}_${q.answer}`).classList.add('correct-opt')}
+    document.getElementById(`expl${i}`).classList.add('show');
+  });
+  const pct=Math.round((score/quizData.length)*100);
+  const sd=document.getElementById('scoreDisplay');
+  sd.textContent=`${score}/${quizData.length} (${pct}%)`;
+  sd.className=`score-display ${pct>=70?'pass':'fail'}`;
+  document.getElementById('scoreText').textContent=pct>=70?'Great work! Keep it up.':'Review the explanations below and study the material again.';
+  const mins=Math.floor(elapsed/60);
+  const secs=elapsed%60;
+  const now=new Date().toLocaleString();
+  document.getElementById('copyBox').textContent=`CHEM 111 Quiz 2 Results\nStudent: ${studentName}\nID: ${studentId}\nScore: ${score}/${quizData.length} (${pct}%)\nTime: ${mins}m ${secs}s\nSubmitted: ${now}`;
+  document.getElementById('results').style.display='block';
+  window.scrollTo({top:document.getElementById('results').offsetTop-20,behavior:'smooth'});
+}
+
+function copyResults(){
+  const t=document.getElementById('copyBox').textContent;
+  navigator.clipboard.writeText(t).then(()=>{document.getElementById('copyMsg').textContent='✓ Copied to clipboard!'}).catch(()=>{
+    const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    document.getElementById('copyMsg').textContent='✓ Copied to clipboard!';
+  });
+}
+</script>
+</body>
+</html>
